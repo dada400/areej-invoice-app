@@ -1,0 +1,14 @@
+node_modules/
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.gradle/
+*.log
+.DS_Store
+
+# Old local backups
+*backup*
+*before*
+*.bak
