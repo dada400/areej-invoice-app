@@ -1,0 +1,57 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f4;
+  color: #26352b;
+}
+
+header {
+  background: #238b50;
+  color: white;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: white;
+}
+
+button {
+  border: 0;
+  background: #e4f2e8;
+  color: #16743c;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:focus {
+  background: #238b50;
+  color: white;
+}
+
+main {
+  margin: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  min-height: 250px;
+}
+
+@media(max-width: 600px) {
+  nav button {
+    flex: 1 1 40%;
+  }
+}

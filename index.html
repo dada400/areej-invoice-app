@@ -1,13 +1,104 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مجوهرات أريج</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30251d"><link rel="manifest" href="manifest.webmanifest">
+<title>مجوهرات أريج | الفواتير</title>
+<style>
+:root{--gold:#9b7838;--dark:#30251d;--bg:#f3f1ec}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial;color:#29251f}
+header{background:var(--dark);color:white;padding:16px 20px;border-bottom:4px solid #b18b45}
+header h1{margin:0;color:#ead4a8;font-size:23px}header p{margin:5px 0 0;font-size:12px}
+.layout{max-width:1200px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns:190px 1fr;gap:14px}
+nav,.panel,.receipt{background:white;border:1px solid #e4dfd5;border-radius:11px;padding:15px}
+nav{height:max-content;position:sticky;top:10px}nav button{display:block;width:100%;text-align:right;background:white;color:#493a25;margin:4px 0}
+nav button.active{background:#f2eadb;font-weight:bold}.hidden{display:none!important}
+h2{font-size:17px;color:#765a2e;margin:0 0 13px}h3{font-size:14px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{display:block;font-size:12px;margin-bottom:5px;color:#666}
+input{width:100%;padding:9px;border:1px solid #d8d1c5;border-radius:7px;font:inherit;font-size:13px}
+button{border:0;border-radius:7px;padding:9px 12px;cursor:pointer;font:inherit;font-size:13px}
+.primary{background:#87652e;color:white}.soft{background:#eee9df;color:#493a25}.danger{background:#f7e6e3;color:#96372b}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.muted{font-size:12px;color:#777;line-height:1.8}
+.stats{display:flex;gap:8px;margin-bottom:12px}.stat{background:#f7f3eb;padding:10px;border-radius:8px;flex:1;font-size:12px}.stat b{display:block;font-size:19px;color:#765a2e}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}th,td{border:1px solid #d1cabc;padding:6px;text-align:center}th{background:#f2ede3}
+td input{border:0;padding:5px;text-align:center;min-width:40px}td .item{text-align:right;min-width:100px}
+.scroll{overflow-x:auto}.list{display:grid;gap:7px;margin-top:12px}.entry{border:1px solid #e6e0d6;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.entry button{padding:7px;font-size:11px}
+.receipt{width:15.5cm;min-height:20cm;margin:0 auto;padding:6mm;border-radius:0;box-shadow:none;color:#111}
+.rh{text-align:center;border-bottom:1.5px solid #92703a;padding-bottom:9px}.rh .brand{font-weight:bold;color:#795b29;font-size:20px}.rh h2{font-size:23px;margin:6px;color:#222}.rh img{max-width:80px;max-height:50px;display:block;margin:auto}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0}.receipt table{font-size:11px}.receipt th,.receipt td{padding:7px 4px;border-color:#999}
+.notice{font-size:10px;line-height:1.8;margin-top:13px}.address{text-align:center;border-top:1px solid #aaa;margin-top:10px;padding-top:8px;font-size:9px;line-height:1.7}
+.search{max-width:360px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.receipt{width:100%;min-height:20cm}.grid{grid-template-columns:1fr}.stats{flex-wrap:wrap}}
+@media print{body{background:white}header,nav,.no-print,.panel{display:none!important}.layout{display:block;margin:0;padding:0}.receipt{width:15.5cm;min-height:20cm;margin:0;padding:6mm;border:0}@page{size:15.5cm 20cm;margin:0}}
+</style></head>
+<body>
+<header><h1>مجوهرات أريج</h1><p>نظام إدارة الفواتير ووصولات بيع المجوهرات · عيار 18 · DH</p></header>
+<div class="layout">
+<nav class="no-print">
+<button class="active" data-page="new">＋ فاتورة جديدة</button><button data-page="invoices">الفواتير المحفوظة</button><button data-page="customers">الزبائن</button><button data-page="backup">النسخ الاحتياطي</button><button data-page="settings">إعدادات المحل</button>
+</nav>
+<main>
+<section id="new">
+<div class="stats no-print"><div class="stat">عدد الفواتير<b id="sInv">0</b></div><div class="stat">عدد الزبائن<b id="sCus">0</b></div><div class="stat">مجموع المبيعات<b id="sSales">0 DH</b></div></div>
+<div class="panel no-print">
+<h2 id="formTitle">إنشاء فاتورة جديدة</h2>
+<div class="grid">
+<div><label>رقم الوصل</label><input id="no" readonly></div><div><label>التاريخ</label><input id="date" type="date"></div><div><label>المدينة</label><input id="city" value="الرباط"></div>
+<div><label>اسم الزبون</label><input id="customer" list="customerOptions" placeholder="السيد(ة):"><datalist id="customerOptions"></datalist></div>
+<div><label>الهاتف</label><input id="phone" placeholder="اختياري"></div><div><label>ملاحظة إضافية</label><input id="extra" placeholder="اختياري"></div>
+</div>
+<h3>تفاصيل البضاعة – عيار 18</h3><div class="scroll"><table><thead><tr><th>العدد</th><th>نوع البضاعة</th><th>الوزن (غ)</th><th>الواجب (DH)</th><th>Réf</th><th>حذف</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button class="soft" onclick="addRow()">＋ إضافة سطر</button><button class="primary" onclick="saveInvoice()">حفظ الفاتورة</button><button class="soft" onclick="newInvoice()">فاتورة جديدة</button><button class="primary" onclick="printInvoice()">طباعة / حفظ PDF</button></div>
+<p class="muted">مقاس الطباعة 15.5 × 20 سم. لا توجد خانة مجموع في أسفل الوصل. اختر «حفظ بصيغة PDF» من نافذة الطباعة إذا أردت ملفاً رقمياً.</p>
+</div>
+<div class="receipt" id="receipt">
+<div class="rh"><img id="logoPrint" class="hidden"><div class="brand">Bijouterie · مجوهرات · Joillerie</div><h2>Reçu B.L</h2><b id="shopPrint">مجوهرات أريج</b></div>
+<div class="meta"><span>السيد(ة): <b id="pCustomer">........................</b></span><span id="pDate">الرباط في: —</span></div>
+<table><thead><tr><th>العدد</th><th>نوع البضاعة عيار 18</th><th>الوزن</th><th>الواجب</th><th>Réf</th></tr></thead><tbody id="pRows"></tbody></table>
+<div class="notice"><b>ملاحظة:</b><br>- جميع المبيعات لا تبدل و لا ترد بعد إتمام بيعها<br>- نحن غير مسؤولين عن تبعات ضياع الورقة<br>- جنبوا مجوهراتكم الزنبق لأنه يفسدها و يغير لونها<br><span id="pExtra"></span></div>
+<div class="address" id="pAddress"></div>
+</div></section>
+<section id="invoices" class="panel hidden no-print"><h2>الفواتير المحفوظة</h2><input id="invoiceSearch" class="search" placeholder="بحث برقم الوصل أو اسم الزبون..." oninput="renderInvoices()"><div id="invoiceList" class="list"></div></section>
+<section id="customers" class="panel hidden no-print"><h2>دفتر الزبائن</h2><div class="grid"><div><label>اسم الزبون</label><input id="newCus"></div><div><label>رقم الهاتف</label><input id="newPhone"></div></div><div class="actions"><button class="primary" onclick="addCustomer()">حفظ الزبون</button></div><input id="customerSearch" class="search" placeholder="بحث عن زبون..." oninput="renderCustomers()"><div id="customerList" class="list"></div></section>
+<section id="backup" class="panel hidden no-print"><h2>النسخ الاحتياطي</h2><p class="muted">نزّل نسخة من الفواتير والزبائن والإعدادات للاحتفاظ بها أو نقلها إلى جهاز آخر.</p><div class="actions"><button class="primary" onclick="exportBackup()">تنزيل نسخة احتياطية</button><label class="soft" style="padding:10px;border-radius:7px">استرجاع نسخة <input type="file" id="backupFile" accept=".json,application/json" hidden onchange="importBackup(event)"></label></div><p class="muted">البيانات محفوظة محلياً في المتصفح. لن تتزامن تلقائياً بين الهاتف والحاسوب؛ استخدم النسخة الاحتياطية لنقلها.</p></section>
+<section id="settings" class="panel hidden no-print"><h2>إعدادات المحل</h2><div class="grid"><div><label>اسم المحل</label><input id="setShop"></div><div><label>الهاتف</label><input id="setPhone"></div><div><label>العنوان</label><input id="setAddress"></div><div><label>المعلومات القانونية</label><input id="setLegal"></div><div><label>شعار المحل (اختياري)</label><input type="file" id="logoFile" accept="image/*"></div></div><div class="actions"><button class="primary" onclick="saveSettings()">حفظ الإعدادات</button><button class="soft" onclick="removeLogo()">حذف الشعار</button></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),KEY='areejInvoiceAppV1';
+const defaults=()=>({invoices:[],customers:[],settings:{shop:'مجوهرات أريج',phone:'05 37 28 12 65',address:'60, Complexe Commercial El Manal Angle Av. Les FAR et Av. Al Massira C.Y.M Rabat',legal:'B.G : 30/17 - Patente : 62400449 - RC : 108832',logo:''}});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){db=defaults()}let editing=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));stats()}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nextNo(){return String(db.invoices.reduce((m,x)=>Math.max(m,parseInt(x.number)||0),0)+1).padStart(4,'0')}
+function addRow(r={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input class="qty" type="number" min="1" value="${r.qty??1}"></td><td><input class="item" value="${safe(r.item||'')}" placeholder="نوع البضاعة"></td><td><input class="weight" type="number" min="0" step=".001" value="${r.weight??''}"></td><td><input class="price" type="number" min="0" step=".01" value="${r.price??''}"></td><td><input class="ref" value="${safe(r.ref||'')}"></td><td><button class="danger" onclick="this.closest('tr').remove();preview()">×</button></td>`;$('rows').appendChild(tr);tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',preview));preview()}
+function getRows(){return [...$('rows').children].map(t=>({qty:+t.querySelector('.qty').value||0,item:t.querySelector('.item').value.trim(),weight:+t.querySelector('.weight').value||0,price:+t.querySelector('.price').value||0,ref:t.querySelector('.ref').value.trim()})).filter(r=>r.item||r.weight||r.price||r.ref)}
+function data(){return {id:editing||'i'+Date.now(),number:$('no').value,date:$('date').value,city:$('city').value||'الرباط',customer:$('customer').value.trim(),phone:$('phone').value.trim(),extra:$('extra').value.trim(),rows:getRows()}}
+function preview(){let x=data();$('pCustomer').textContent=x.customer||'........................';$('pDate').textContent=x.city+' في: '+(x.date?x.date.split('-').reverse().join('/'):'—');$('pExtra').textContent=x.extra?'ملاحظة إضافية: '+x.extra:'';$('pRows').innerHTML='';x.rows.forEach(r=>{let tr=document.createElement('tr');[r.qty,r.item,r.weight||'',r.price||'',r.ref].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('pRows').appendChild(tr)});for(let i=x.rows.length;i<Math.max(8,x.rows.length);i++){let tr=document.createElement('tr');for(let j=0;j<5;j++){let td=document.createElement('td');td.innerHTML='&nbsp;';tr.appendChild(td)}$('pRows').appendChild(tr)}}
+function saveInvoice(){let x=data();if(!x.customer||!x.rows.length){alert('أدخل اسم الزبون وأضف بضاعة واحدة على الأقل.');return}if(!x.number)x.number=nextNo();$('no').value=x.number;let i=db.invoices.findIndex(v=>v.id===x.id);if(i<0)db.invoices.unshift(x);else db.invoices[i]=x;if(x.phone&&!db.customers.some(c=>c.name.toLowerCase()===x.customer.toLowerCase()))db.customers.push({name:x.customer,phone:x.phone});persist();renderInvoices();renderCustomers();options();alert('تم حفظ الفاتورة رقم '+x.number)}
+function newInvoice(){editing=null;$('formTitle').textContent='إنشاء فاتورة جديدة';$('no').value=nextNo();$('date').value=new Date().toISOString().slice(0,10);$('city').value='الرباط';$('customer').value='';$('phone').value='';$('extra').value='';$('rows').innerHTML='';for(let i=0;i<8;i++)addRow();preview()}
+function editInvoice(id){let x=db.invoices.find(v=>v.id===id);if(!x)return;editing=x.id;$('formTitle').textContent='تعديل الوصل '+x.number;$('no').value=x.number;$('date').value=x.date;$('city').value=x.city;$('customer').value=x.customer;$('phone').value=x.phone||'';$('extra').value=x.extra||'';$('rows').innerHTML='';x.rows.forEach(addRow);preview();page('new')}
+function delInvoice(id){if(confirm('حذف هذه الفاتورة نهائياً؟')){db.invoices=db.invoices.filter(x=>x.id!==id);persist();renderInvoices()}}
+function renderInvoices(){let q=($('invoiceSearch').value||'').toLowerCase(),a=db.invoices.filter(x=>(x.number+' '+x.customer).toLowerCase().includes(q));$('invoiceList').innerHTML='';if(!a.length){$('invoiceList').textContent='لا توجد فواتير محفوظة.';return}a.forEach(x=>{let sum=x.rows.reduce((s,r)=>s+r.qty*r.price,0),d=document.createElement('div');d.className='entry';d.innerHTML=`<span><b>وصل ${safe(x.number)} — ${safe(x.customer)}</b><br>${safe(x.date)} · ${sum.toFixed(2)} DH</span><span><button class="soft" onclick="editInvoice('${safe(x.id)}')">فتح</button> <button class="primary" onclick="editInvoice('${safe(x.id)}');setTimeout(printInvoice,150)">طباعة</button> <button class="danger" onclick="delInvoice('${safe(x.id)}')">حذف</button></span>`;$('invoiceList').appendChild(d)})}
+function addCustomer(){let name=$('newCus').value.trim(),phone=$('newPhone').value.trim();if(!name)return alert('أدخل اسم الزبون');let c=db.customers.find(c=>c.name.toLowerCase()===name.toLowerCase());if(c)c.phone=phone;else db.customers.push({name,phone});$('newCus').value='';$('newPhone').value='';persist();renderCustomers();options()}
+function renderCustomers(){let q=($('customerSearch').value||'').toLowerCase(),a=db.customers.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));$('customerList').innerHTML='';if(!a.length){$('customerList').textContent='لا يوجد زبائن محفوظون.';return}a.forEach((c,i)=>{let count=db.invoices.filter(x=>x.customer===c.name).length,d=document.createElement('div');d.className='entry';d.innerHTML=`<span><b>${safe(c.name)}</b><br>${safe(c.phone||'بدون هاتف')} · ${count} فاتورة</span><span><button class="soft" onclick="chooseCustomer(${i})">اختيار</button> <button class="danger" onclick="delCustomer(${i})">حذف</button></span>`;$('customerList').appendChild(d)})}
+function chooseCustomer(i){let c=db.customers[i];$('customer').value=c.name;$('phone').value=c.phone||'';page('new');preview()}
+function delCustomer(i){if(confirm('حذف الزبون من الدفتر؟ ستبقى فواتيره محفوظة.')){db.customers.splice(i,1);persist();renderCustomers();options()}}
+function options(){$('customerOptions').innerHTML=db.customers.map(c=>`<option value="${safe(c.name)}"></option>`).join('')}
+function stats(){let total=db.invoices.reduce((s,x)=>s+x.rows.reduce((a,r)=>a+r.qty*r.price,0),0);$('sInv').textContent=db.invoices.length;$('sCus').textContent=db.customers.length;$('sSales').textContent=total.toFixed(2)+' DH'}
+function page(p){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='invoices')renderInvoices();if(p==='customers')renderCustomers()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function printInvoice(){preview();window.print()}
+function exportBackup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='areej-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.invoices)||!Array.isArray(x.customers)||!x.settings)throw 0;if(!confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟'))return;db=x;persist();settingsUI();options();renderInvoices();renderCustomers();alert('تم الاسترجاع بنجاح')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};r.readAsText(f)}
+function settingsUI(){let s=db.settings;$('setShop').value=s.shop;$('setPhone').value=s.phone;$('setAddress').value=s.address;$('setLegal').value=s.legal;$('shopPrint').textContent=s.shop;$('pAddress').innerHTML=s.address+' - Tél : '+s.phone+'<br>'+s.legal;if(s.logo){$('logoPrint').src=s.logo;$('logoPrint').classList.remove('hidden')}else $('logoPrint').classList.add('hidden')}
+function saveSettings(){Object.assign(db.settings,{shop:$('setShop').value.trim()||'مجوهرات أريج',phone:$('setPhone').value.trim(),address:$('setAddress').value.trim(),legal:$('setLegal').value.trim()});persist();settingsUI();alert('تم حفظ الإعدادات')}
+$('logoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>800000)return alert('اختر صورة أقل من 800 كيلوبايت');let r=new FileReader();r.onload=()=>{db.settings.logo=r.result;persist();settingsUI()};r.readAsDataURL(f)};
+function removeLogo(){db.settings.logo='';persist();settingsUI()}
+$('customer').addEventListener('change',()=>{let c=db.customers.find(c=>c.name.toLowerCase()===$('customer').value.trim().toLowerCase());if(c)$('phone').value=c.phone||''});
+['customer','date','city','extra'].forEach(id=>$(id).addEventListener('input',preview));
+$('backupFile').addEventListener('change',importBackup);
+settingsUI();options();newInvoice();renderInvoices();renderCustomers();stats();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

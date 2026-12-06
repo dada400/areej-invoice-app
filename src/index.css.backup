@@ -1,0 +1,74 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #4b2c08;
+  background: #fff8e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  width: 100%;
+  max-width: 1126px;
+  min-height: 100vh;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  color: #80500d;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+p {
+  margin: 8px 0;
+}
+
+input, select, textarea {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+button {
+  font-family: Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+}

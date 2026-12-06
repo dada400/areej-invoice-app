@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at top, #fff8e7, transparent 65%),
+    linear-gradient(135deg, #f8e7bd, #fffaf0, #ead19a);
+  color: #4b2c08;
+}
+
+header {
+  background: linear-gradient(135deg, #4b2605, #b87916, #f5d77d, #8c510b);
+  color: #fff5d6;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 4px solid #d6a436;
+  box-shadow: 0 4px 12px #8b5b1833;
+}
+
+header h1 {
+  margin: 0;
+  color: #ffe7a0;
+  text-shadow: 1px 2px 4px #382000;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: #fff8e9;
+  border-bottom: 1px solid #dfbd70;
+}
+
+button {
+  border: 1px solid #b47a18;
+  background: linear-gradient(145deg, #fff1b8, #e9b943, #c98a19);
+  color: #4b2c08;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 6px #79500b44;
+}
+
+button:hover,
+button:focus {
+  background: linear-gradient(145deg, #f9df83, #b87916, #704006);
+  color: white;
+}
+
+main {
+  margin: 20px;
+  padding: 25px;
+  background: linear-gradient(145deg, #fffdf6, #fff1cf);
+  border: 1px solid #dfbd70;
+  border-radius: 12px;
+  min-height: 250px;
+  box-shadow: 0 4px 14px #79500b22;
+}
+
+article {
+  background: #fffaf0;
+  border: 1px solid #e2c47d;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #c99a3d;
+  border-radius: 7px;
+  padding: 10px;
+  max-width: 100%;
+}
+
+@media(max-width: 600px) {
+  nav button {
+    flex: 1 1 40%;
+  }
+
+  main {
+    margin: 10px;
+    padding: 15px;
+  }
+}
+
+/* لمسات فاخرة لمجوهرات أريج */
+
+header {
+  background: linear-gradient(135deg, #241305, #70420c, #c18a24, #4b2b08);
+  padding: 28px 15px;
+  border-bottom: 4px solid #f3d47c;
+  box-shadow: 0 5px 18px #6b420044;
+}
+
+header h1 {
+  color: #ffe6a0;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 5px #1d1005;
+}
+
+header p {
+  color: #fff0c5;
+  font-size: 12px;
+}
+
+nav {
+  justify-content: center;
+  background: linear-gradient(180deg, #fffaf0, #f2dfb5);
+  padding: 18px 10px;
+  border-bottom: 2px solid #d5ad58;
+}
+
+nav button {
+  min-width: 105px;
+  transition: 0.2s ease;
+}
+
+nav button:active {
+  transform: scale(0.96);
+}
+
+main {
+  border-top: 3px solid #d6ad51;
+}
+
+main > h2 {
+  display: inline-block;
+  padding: 8px 25px;
+  border-bottom: 2px solid #d6ad51;
+}
+
+section h3 {
+  color: #8a590f;
+}
+
+@media(max-width: 600px) {
+  header h1 {
+    font-size: 27px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+  nav button {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+}
+
+.dashboard-welcome {
+  padding: 15px 5px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.dashboard-card {
+  background: linear-gradient(145deg, #fffdf5, #f4dfad);
+  border: 1px solid #d5ad58;
+  border-radius: 14px;
+  padding: 20px 10px;
+  box-shadow: 0 4px 12px #79500b22;
+}
+
+.dashboard-card span {
+  font-size: 30px;
+}
+
+.dashboard-card h3 {
+  font-size: 16px;
+}
+
+.dashboard-card strong {
+  display: block;
+  color: #80500d;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width: 400px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* التصميم الفاخر لمجوهرات أريج */
+.dashboard-welcome {
+  background:
+    radial-gradient(ellipse at top, #765019 0%, transparent 55%),
+    linear-gradient(145deg, #17100a, #38230d, #17100a);
+  color: #fff0c5;
+  border: 2px solid #c69a42;
+  border-radius: 20px;
+  padding: 25px 15px;
+  box-shadow: 0 8px 25px #4b2c0866;
+  overflow: hidden;
+}
+
+.dashboard-welcome > h3 {
+  color: #ffdf8a;
+  font-size: 25px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.dashboard-welcome > p {
+  color: #f4dfad;
+}
+
+.dashboard-welcome::before {
+  content: "💎  ✨  💍  ✨  💎";
+  display: block;
+  font-size: 27px;
+  margin: 10px 0 18px;
+}
+
+.dashboard-cards {
+  gap: 16px;
+}
+
+.dashboard-card {
+  background: linear-gradient(145deg, #fff8e5, #e5c477, #fff0c5);
+  border: 2px solid #d5ad58;
+  border-radius: 16px;
+  padding: 22px 10px;
+  box-shadow: 0 5px 14px #0005;
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.dashboard-card span {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.dashboard-card h3 {
+  color: #593608;
+}
+
+.dashboard-card strong {
+  color: #704006;
+  font-size: 22px;
+}
+
+@media(max-width: 600px) {
+  .dashboard-welcome {
+    padding: 20px 10px;
+  }
+
+  .dashboard-welcome > h3 {
+    font-size: 21px;
+  }
+}
