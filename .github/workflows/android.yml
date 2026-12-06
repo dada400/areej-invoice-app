@@ -1,4 +1,4 @@
-name: Build GOLDEN SHOP APK
+name: Build AREEJ APK
 
 on:
   push:
@@ -31,6 +31,9 @@ jobs:
       - name: Build web app
         run: npm run build
 
+      - name: Generate Android icons
+        run: npx capacitor-assets generate --android
+
       - name: Sync Android
         run: npx cap sync android
 
@@ -43,5 +46,5 @@ jobs:
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
-          name: golden-shop-apk
+          name: areej-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
